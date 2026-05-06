@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<!-- Hero Section: Profesyonel Karşılama -->
+<div class="hero-wrapper mb-5">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold text-white mb-3">Ankara'nın En Hit Etkinliklerini Keşfet!</h1>
+                <p class="lead text-white-50 mb-4">Konserlerden teknoloji zirvelerine, tiyatrodan workshoplara kadar aradığın her şey burada. Yerini şimdiden ayırt, eğlenceyi kaçırma.</p>
+                <div class="d-flex gap-3">
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold shadow">Hemen Keşfet</a>
+                    <a href="#istatistik" class="btn btn-outline-light btn-lg rounded-pill px-4">Daha Fazla Bilgi</a>
+                </div>
+
+                <!-- Küçük İstatistik Rozetleri -->
+                <div class="d-flex gap-4 mt-5 text-white">
+                    <div>
+                        <h4 class="fw-bold mb-0">10K+</h4>
+                        <small class="text-white-50">Mutlu Kullanıcı</small>
+                    </div>
+                    <div class="vr"></div>
+                    <div>
+                        <h4 class="fw-bold mb-0">500+</h4>
+                        <small class="text-white-50">Aktif Etkinlik</small>
+                    </div>
+                    <div class="vr"></div>
+                    <div>
+                        <h4 class="fw-bold mb-0">24/7</h4>
+                        <small class="text-white-50">Destek</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1000&auto=format&fit=crop"
+                     class="img-fluid rounded-5 shadow-lg floating-img" alt="Etkinlik">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alt Kısım: Neden Biz? -->
+<div id="istatistik" class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Neden EventTicketSystem?</h2>
+        <p class="text-muted">Güvenli biletlemenin ve kolay erişimin adresi.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4 text-center">
+            <div class="p-4 rounded-4 shadow-sm bg-white h-100">
+                <i class="bi bi-qr-code-scan display-4 text-primary mb-3"></i>
+                <h5>Anında QR Bilet</h5>
+                <p class="small text-muted">Biletin anında mailine gelsin, kapıda QR kodunla hızlıca giriş yap.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="p-4 rounded-4 shadow-sm bg-white h-100">
+                <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                <h5>Güvenli Ödeme</h5>
+                <p class="small text-muted">Tüm işlemlerin uçtan uca şifrelenmiş altyapımızla güvence altında.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="p-4 rounded-4 shadow-sm bg-white h-100">
+                <i class="bi bi-lightning-charge display-4 text-warning mb-3"></i>
+                <h5>Hızlı Erişim</h5>
+                <p class="small text-muted">Aradığın etkinliği filtrele, saniyeler içinde biletini cebine koy.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-wrapper {
+        background: linear-gradient(135deg, #0d6efd 0%, #0a4ebd 100%);
+        border-radius: 0 0 50px 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .floating-img {
+        animation: floating 3s ease-in-out infinite;
+        border: 8px solid rgba(255,255,255,0.1);
+    }
+
+    @@keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .vr {
+        background-color: rgba(255,255,255,0.3);
+        width: 1.5px;
+        height: 40px;
+    }
+</style>

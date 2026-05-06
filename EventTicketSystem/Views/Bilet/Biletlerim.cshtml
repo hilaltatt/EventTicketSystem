@@ -1,0 +1,45 @@
+﻿@model IEnumerable<EventTicketSystem.Models.Ticket>
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4"><i class="bi bi-wallet2 text-primary"></i> Biletlerim</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info rounded-4 p-5 text-center">
+            <i class="bi bi-emoji-frown display-1"></i>
+            <h4 class="mt-3">Henüz hiç biletin yok!</h4>
+            <p>Ankara'daki harika etkinlikleri kaçırma, hemen bir bilet al.</p>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-primary rounded-pill">Etkinlikleri Gör</a>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (var ticket in Model)
+            {
+                <div class="col">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bilet-kart">
+                        <div class="row g-0">
+                            <div class="col-4 bg-primary text-white d-flex align-items-center justify-content-center">
+                                <i class="bi bi-qr-code display-1"></i>
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold">@ticket.Event.Title</h5>
+                                    <p class="card-text mb-1 small text-muted"><i class="bi bi-calendar"></i> @ticket.Event.Date</p>
+                                    <p class="card-text small text-muted"><i class="bi bi-geo-alt"></i> @ticket.Event.Location</p>
+                                    <span class="badge bg-success rounded-pill">Onaylandı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .bilet-kart { transition: 0.3s; border-left: 5px solid #0d6efd !important; }
+    .bilet-kart:hover { transform: scale(1.02); }
+</style>

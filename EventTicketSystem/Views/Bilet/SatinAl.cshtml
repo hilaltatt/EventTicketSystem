@@ -1,0 +1,34 @@
+﻿@model EventTicketSystem.Models.Ticket
+@using System
+
+<div class="container mt-5">
+    <div class="ticket-card mx-auto shadow-lg" style="max-width: 450px; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #eee;">
+        <div class="bg-primary p-4 text-center text-white">
+            <h2 class="mb-0">ETKİNLİK BİLETİ</h2>
+            <small class="text-white-50">EventTicketSystem ile oluşturuldu</small>
+        </div>
+
+        <div class="p-4 text-center">
+            <h4 class="fw-bold text-uppercase">@Model.Event.Title</h4>
+            <div class="d-flex justify-content-between px-4 my-3 text-muted">
+                <span><strong>Tarih:</strong> @Model.Event.Date.ToString("dd/MM/yyyy")</span>
+                <span><strong>Saat:</strong> @Model.Event.Date.ToString("HH:mm")</span>
+            </div>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> @Model.Event.Location</p>
+
+            <div class="qr-wrapper my-4 p-3 d-inline-block" style="background: #f8f9fa; border-radius: 15px; border: 1px dashed #ccc;">
+                <img src="data:image/png;base64,@Convert.ToBase64String(Model.QrCodeImage)" width="200" alt="QR Kod" />
+            </div>
+
+            <div class="ticket-footer pt-3 border-top">
+                <p class="mb-1"><strong>Bilet No:</strong> #@Model.Id</p>
+                <p class="small text-muted">Lütfen giriş esnasında QR kodu görevliye okutunuz.</p>
+            </div>
+        </div>
+
+        <div class="card-footer bg-dark p-0 d-flex">
+            <a href="/Events" class="btn btn-dark w-50 py-3 rounded-0 border-end border-secondary">Etkinlikler</a>
+            <button onclick="window.print()" class="btn btn-dark w-50 py-3 rounded-0">PDF İndir / Yazdır</button>
+        </div>
+    </div>
+</div>
