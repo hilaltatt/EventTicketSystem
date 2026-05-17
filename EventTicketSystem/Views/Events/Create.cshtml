@@ -1,58 +1,106 @@
 ﻿@model EventTicketSystem.Models.Event
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Yeni Etkinlik Oluştur";
 }
 
-<h1>Create</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                @* Başlık Alanı *@
+                <div class="bg-primary p-4 text-white text-center">
+                    <h3 class="mb-0 fw-bold"><i class="bi bi-plus-circle me-2"></i>Yeni Etkinlik Tanımla</h3>
+                </div>
 
-<h4>Event</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        @* Başlık *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Title" class="form-label fw-bold text-muted text-uppercase small">Etkinlik Adı</label>
+                            <input asp-for="Title" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="Örn: Kalben Konseri" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        @* Kategori *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Category" class="form-label fw-bold text-muted text-uppercase small">Kategori</label>
+                            <select asp-for="Category" class="form-select form-select-lg bg-light border-0 shadow-sm">
+                                <option value="">Kategori Seçiniz...</option>
+                                <option value="Konser">🎸 Konser</option>
+                                <option value="Tiyatro">🎭 Tiyatro</option>
+                                <option value="Teknoloji">💻 Teknoloji & Yazılım</option>
+                                <option value="Akademik">🎓 Akademik / Eğitim</option>
+                                <option value="Spor">⚽ Spor</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+
+                        @* Tarih ve Saat *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Date" class="form-label fw-bold text-muted text-uppercase small">Etkinlik Tarihi</label>
+                            <input asp-for="Date" class="form-control form-control-lg bg-light border-0 shadow-sm" />
+                            <span asp-validation-for="Date" class="text-danger small"></span>
+                        </div>
+
+                        @* Konum / Şehir *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Location" class="form-label fw-bold text-muted text-uppercase small">Konum / Şehir</label>
+                            <input asp-for="Location" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="Örn: Ankara" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-4">
+                                <label asp-for="Capacity" class="form-label fw-bold text-muted text-uppercase small">Koltuk Sayısı</label>
+                                <input asp-for="Capacity" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="Örn: 200" />
+                                <span asp-validation-for="Capacity" class="text-danger small"></span>
+                            </div>
+                            <div class="col-6 mb-4">
+                                <label asp-for="Price" class="form-label fw-bold text-muted text-uppercase small">Bilet Fiyatı (₺)</label>
+                                <input asp-for="Price" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="0.00" />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        @* Açıklama *@
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label fw-bold text-muted text-uppercase small">Etkinlik Detayı</label>
+                            <textarea asp-for="Description" class="form-control bg-light border-0 shadow-sm" rows="3" placeholder="Etkinlik hakkında kısa bilgi..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm py-3">
+                                <i class="bi bi-check-circle me-2"></i>Etkinliği Oluştur
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-muted text-decoration-none small">
+                                <i class="bi bi-arrow-left me-1"></i>Listeye Geri Dön
+                            </a>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control" />
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Date" class="control-label"></label>
-                <input asp-for="Date" class="form-control" />
-                <span asp-validation-for="Date" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Location" class="control-label"></label>
-                <input asp-for="Location" class="form-control" />
-                <span asp-validation-for="Location" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Capacity" class="control-label"></label>
-                <input asp-for="Capacity" class="form-control" />
-                <span asp-validation-for="Capacity" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .form-control:focus, .form-select:focus {
+        background-color: #fff !important;
+        border: 1px solid #0d6efd !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1) !important;
+    }
+</style>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

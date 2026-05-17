@@ -1,185 +1,153 @@
 ﻿@model IEnumerable<EventTicketSystem.Models.Event>
 
-@{
-    ViewData["Title"] = "Etkinlikleri Keşfet";
-}
+<div class="main-wrapper bg-white">
+    @* --- HERO SECTION --- *@
+    <div class="hero-minimal position-relative py-5 overflow-hidden" style="background-color: #fcfcfc; border-bottom: 1px solid #f0f0f0;">
+        <div class="container py-5 mt-lg-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="tag-pill mb-3" style="display: inline-flex; align-items: center; padding: 6px 16px; background: #fff; border: 1px solid #eee; border-radius: 50px; font-weight: 600; font-size: 0.8rem;">
+                        <span class="pulse-dot" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite;"></span> Şehirdeki En Yeni Etkinlikler
+                    </div>
+                    <h1 class="display-2 fw-black text-dark mb-4 ls-tight" style="letter-spacing: -2px; line-height: 1.05; font-weight: 900;">
+                        Eğlenceye <br />
+                        <span class="text-primary-gradient" style="background: linear-gradient(90deg, #0d6efd, #6610f2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bir Bilet</span> Uzaktasın.
+                    </h1>
 
-<div class="container mt-4">
-    <!-- 1. Dinamik Başlık Alanı -->
-    <div class="text-center mb-5">
-        <h1 class="display-4 fw-bold text-primary">Keşfetmeye Hazır Mısın?</h1>
-        <p class="lead text-muted">Ankara ve çevresindeki en seçkin etkinlikleri senin için listeledik.</p>
+                    @* 🚀 YÖNETİCİ PANELİ: ETKİNLİK EKLEME *@
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <div class="mb-4">
+                            <a asp-action="Create" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-plus-circle me-2"></i>Yeni Etkinlik Ekle
+                            </a>
+                        </div>
+                    }
 
-        @* --- ADMİN: YENİ ETKİNLİK EKLEME --- *@
-        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
-        {
-            <div class="animate__animated animate__fadeInDown">
-                <a asp-action="Create" class="btn btn-success rounded-pill shadow mb-3 px-5 py-2 fw-bold">
-                    <i class="bi bi-plus-circle-fill"></i> Yeni Etkinlik Oluştur
-                </a>
+                    <p class="lead text-secondary mb-5 pe-lg-5 fw-medium">
+                        Ankara'nın en prestijli etkinlik platformunda yerini hemen ayırt. Güvenli ödeme ve anında QR bilet avantajını yakala.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#kesfet" class="btn btn-dark btn-lg rounded-pill px-5 py-3 fw-bold">Hemen Keşfet <i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 position-relative">
+                    <div class="hero-visual" style="position: relative; padding-left: 50px;">
+                        <div class="main-img-card shadow-2xl rounded-5 overflow-hidden" style="transform: rotate(-2deg); border: 8px solid #fff; background: #eee;">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80"
+                                 class="img-fluid w-100" style="height: 400px; object-fit: cover;" alt="Hero">
+                        </div>
+                    </div>
+                </div>
             </div>
-        }
+        </div>
     </div>
 
-    <!-- 2. Gelişmiş Arama ve Filtreleme Barı -->
-    <div class="card border-0 shadow-sm rounded-4 mb-5 p-3 bg-white">
-        <form asp-action="Index" method="get">
-            <div class="row g-3 align-items-center">
-                <!-- Kelime ile Arama -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="text" name="searchString" class="form-control border-start-0 ps-0" placeholder="Konser, sergi veya mekan..." value="@Context.Request.Query["searchString"]">
-                    </div>
+    <div class="container" id="kesfet">
+        @* --- ARAMA BARI --- *@
+        <div class="search-minimal card border-0 shadow-sm rounded-pill p-3 mx-auto" style="max-width: 900px; margin-top: -50px; z-index: 20; position: relative; border: 1px solid #eee !important;">
+            <form asp-action="Index" method="get" class="row g-2 align-items-center px-3">
+                <div class="col-md-5">
+                    <input type="text" name="searchString" class="form-control border-0 shadow-none" placeholder="Ne izlemek istersin?" value="@Context.Request.Query["searchString"]">
                 </div>
-
-                <!-- Şehir/Konum Filtresi -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-geo-alt"></i></span>
-                        <select name="location" class="form-select border-start-0 ps-0">
-                            <option value="">Tüm Konumlar</option>
-                            <option value="Ankara">Ankara</option>
-                            <option value="Beşevler">Beşevler (Gazi Yerleşkesi)</option>
-                            <option value="İstanbul">İstanbul</option>
-                            <option value="Erzincan">Erzincan</option>
-                        </select>
-                    </div>
+                <div class="col-md-4">
+                    <select name="category" class="form-select border-0 shadow-none fw-semibold">
+                        <option value="">Tüm Kategoriler</option>
+                        <option value="Konser">Konser</option>
+                        <option value="Tiyatro">Tiyatro</option>
+                        <option value="Teknoloji">Teknoloji</option>
+                        <option value="Akademik">Akademik</option>
+                    </select>
                 </div>
-
-                <!-- Kategori Filtresi -->
-                <div class="col-lg-3 col-md-8">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-filter"></i></span>
-                        <select name="category" class="form-select border-start-0 ps-0">
-                            <option value="">Tüm Kategoriler</option>
-                            <option value="Konser">🎸 Konser</option>
-                            <option value="Tiyatro">🎭 Tiyatro</option>
-                            <option value="Teknoloji">💻 Teknoloji & Yazılım</option>
-                            <option value="Akademik">🎓 Akademik / Eğitim</option>
-                            <option value="Spor">⚽ Spor</option>
-                        </select>
-                    </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">Listele</button>
                 </div>
+            </form>
+        </div>
 
-                <!-- Uygula Butonu -->
-                <div class="col-lg-2 col-md-4">
-                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold shadow-sm">
-                        Sonuçları Gör
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <!-- 3. Etkinlik Kartları -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
-        @if (!Model.Any())
-        {
-            <div class="col-12 text-center py-5">
-                <i class="bi bi-emoji-frown display-1 text-muted"></i>
-                <h3 class="mt-3 text-muted">Üzgünüz, kriterlerine uygun etkinlik bulamadık.</h3>
-                <a asp-action="Index" class="btn btn-outline-primary rounded-pill mt-2">Filtreleri Temizle</a>
-            </div>
-        }
-        else
-        {
+        @* --- ETKİNLİK KARTLARI --- *@
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 py-5 mt-2">
             @foreach (var item in Model)
             {
+                @* 1. Dinamik Kategori ve İsim Eşleme *@
+                string title = item.Title?.ToLower() ?? "";
+                string cat = item.Category?.ToString().ToLower() ?? "";
+                string imageUrl = "";
+
+                if (title.Contains("seconf"))
+                {
+                    imageUrl = "https://images.unsplash.com/photo-1505373630103-892744917ad5?auto=format&fit=crop&w=800&q=80";
+                }
+                else
+                {
+                    imageUrl = cat switch
+                    {
+                        "konser" => "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80",
+                        "tiyatro" => "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
+                        "teknoloji" => "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+                        "akademik" => "https://images.unsplash.com/photo-1523240715639-99f811c2c595?auto=format&fit=crop&w=800&q=80",
+                        _ => "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80"
+                    };
+                }
+
                 <div class="col">
-                    <div class="card h-100 shadow-sm border-0 rounded-4 transition-card overflow-hidden">
-                        <!-- Kategori Rozeti -->
-                        <div class="position-absolute top-0 end-0 m-3 z-index-2">
-                            <span class="badge bg-white text-primary shadow-sm rounded-pill px-3 py-2 border">
-                                @item.Category
-                            </span>
+                    <div class="event-card-v2 border-0 h-100 bg-transparent">
+                        <div class="card-img-holder rounded-5 shadow-sm overflow-hidden mb-3 position-relative" style="height: 260px; background: #eee;">
+
+                            @* 🚀 GÖRSEL VE FALLBACK KORUMASI *@
+                            <img src="@imageUrl" class="w-100 h-100" style="object-fit: cover; display: block;" alt="@item.Title" onerror="this.src='https://via.placeholder.com/800x500?text=Etkinlik+Gorseli'">
+
+                            <span class="price-tag" style="position: absolute; top: 20px; right: 20px; background: #fff; padding: 6px 14px; border-radius: 50px; font-weight: 800; z-index: 5;">@item.Price.ToString("C0")</span>
+                            <div class="overlay-gradient" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.4) 100%); pointer-events: none;"></div>
                         </div>
 
-                        <div class="card-body pt-5">
-                            <h5 class="card-title fw-bold text-dark mb-3">@item.Title</h5>
-
-                            <div class="mb-3">
-                                <div class="d-flex align-items-center text-muted small mb-2">
-                                    <i class="bi bi-calendar-event me-2 text-primary"></i>
-                                    @item.Date.ToString("dd MMMM yyyy, HH:mm")
-                                </div>
-                                <div class="d-flex align-items-center text-muted small">
-                                    <i class="bi bi-map me-2 text-danger"></i>
-                                    @item.Location
-                                </div>
+                        <div class="card-content px-2">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="fw-bold text-dark mb-0 fs-5 text-truncate" style="max-width: 70%;">@item.Title</h4>
+                                <small class="text-primary fw-bold text-uppercase">@item.Category</small>
                             </div>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt me-1 text-danger"></i> @item.Location</p>
 
-                            <p class="card-text text-muted small mb-4" style="height: 40px; overflow: hidden;">
-                                @item.Description
-                            </p>
-
-                            <div class="d-flex justify-content-between align-items-center">
-                                <h4 class="text-primary fw-bolder mb-0">@item.Price.ToString("C2")</h4>
-                                <span class="badge @(item.Capacity > 0 ? "bg-soft-success text-success" : "bg-soft-danger text-danger") rounded-pill">
-                                    @if (item.Capacity > 0)
-                                    {
-                                        <i class="bi bi-person-check"></i> @item.Capacity @:Koltuk
-                                    }
-                                    else
-                                    {
-                                        <i class="bi bi-x-circle"></i> @:Doldu
-                                    }
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="card-footer bg-light border-0 p-3">
-                            @if (item.Capacity > 0)
-                            {
-                                <a asp-controller="Bilet" asp-action="SatinAl" asp-route-etkinlikId="@item.Id" class="btn btn-primary w-100 rounded-pill mb-2 fw-bold">
-                                    Biletini Ayır 🎟️
-                                </a>
-                            }
-                            else
-                            {
-                                <button class="btn btn-secondary w-100 rounded-pill mb-2 disabled">Kontenjan Dolu</button>
-                            }
-
-                            @* --- ADMİN KONTROLLERİ --- *@
+                            @* 🚀 YÖNETİCİ PANELİ: DÜZENLE / SİL *@
                             @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
                             {
-                                <div class="d-flex gap-2 mt-2">
-                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning flex-fill rounded-pill">
-                                        <i class="bi bi-pencil"></i> Düzenle
-                                    </a>
-                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger flex-fill rounded-pill">
-                                        <i class="bi bi-trash"></i> Sil
-                                    </a>
+                                <div class="d-flex gap-2 mb-3">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning rounded-pill flex-fill fw-bold shadow-sm">Düzenle</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-pill flex-fill fw-bold shadow-sm">Sil</a>
                                 </div>
                             }
+
+                            <a asp-controller="Bilet" asp-action="SatinAl" asp-route-etkinlikId="@item.Id"
+                               class="btn @(item.Capacity > 0 ? "btn-light" : "btn-outline-secondary disabled") w-100 rounded-pill py-2 border fw-bold shadow-sm">
+                                @(item.Capacity > 0 ? "Biletleri Gör" : "Tükendi")
+                            </a>
                         </div>
                     </div>
                 </div>
             }
-        }
+        </div>
     </div>
 </div>
 
 <style>
-    .transition-card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background: #fff;
-    }
-
-        .transition-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.12) !important;
+    @@keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
         }
 
-    .bg-soft-success {
-        background-color: #d1e7dd;
+        70% {
+            box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
     }
 
-    .bg-soft-danger {
-        background-color: #f8d7da;
-    }
-
-    .z-index-2 {
-        z-index: 2;
+    .event-card-v2:hover .card-img-holder {
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
     }
 </style>

@@ -1,0 +1,174 @@
+﻿@model EventTicketSystem.Models.Ticket
+@using System
+
+@{
+    ViewData["Title"] = "Biletiniz Hazır";
+}
+
+<div class="container mt-5 mb-5 pb-5">
+    <div class="ticket-container mx-auto animate__animated animate__zoomIn" style="max-width: 500px;">
+
+        @* ÜST KISIM: GÖRSEL VE BAŞLIK *@
+        <div class="ticket-top position-relative shadow-lg">
+            <div class="ticket-header p-4 text-center text-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold opacity-75">#@Model.Id</span>
+                    <span class="badge bg-warning text-dark rounded-pill">@Model.Event.Category</span>
+                </div>
+                <h2 class="fw-black mb-0 tracking-tighter">VIP PASS</h2>
+            </div>
+
+            <div class="ticket-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=80" class="img-fluid" alt="Event">
+                <div class="img-overlay"></div>
+                <div class="event-title-overlay p-4">
+                    <h3 class="fw-bold text-white mb-0">@Model.Event.Title</h3>
+                    <small class="text-white-50"><i class="bi bi-geo-alt-fill me-1"></i>@Model.Event.Location</small>
+                </div>
+            </div>
+        </div>
+
+        @* ORTA KISIM: GRİ DOKULU BİLGİ ALANI (Beyazlığı burada kırıyoruz) *@
+        <div class="ticket-body bg-light-custom shadow-lg p-4 position-relative">
+            @* Yandaki Yarım Daire Kesikleri *@
+            <div class="notch-left"></div>
+            <div class="notch-right"></div>
+
+            <div class="row g-3 text-center mb-4">
+                <div class="col-6">
+                    <div class="info-box p-3 rounded-4 bg-white shadow-sm border border-light">
+                        <small class="text-muted d-block text-uppercase fw-bold mb-1">Tarih</small>
+                        <span class="fw-bolder text-dark">@Model.Event.Date.ToString("dd.MM.yyyy")</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="info-box p-3 rounded-4 bg-white shadow-sm border border-light">
+                        <small class="text-muted d-block text-uppercase fw-bold mb-1">Saat</small>
+                        <span class="fw-bolder text-dark">@Model.Event.Date.ToString("HH:mm")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-info-section p-3 rounded-4 bg-white shadow-sm border border-light mb-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted d-block text-uppercase fw-bold">Katılımcı</small>
+                        <span class="fw-bold text-primary fs-5">@Model.CardHolderName.ToUpper()</span>
+                    </div>
+                    <div class="text-end">
+                        <small class="text-muted d-block text-uppercase fw-bold">Koltuk</small>
+                        <span class="fw-bold text-dark fs-5">GENEL BİLET</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* ALT KISIM: QR VE DOĞRULAMA *@
+        <div class="ticket-footer bg-white shadow-lg p-4 text-center rounded-bottom-5 border-top border-2 border-dashed">
+            <div class="qr-container d-inline-block p-3 bg-white shadow-sm rounded-4 mb-3">
+                @if (Model.QrCodeImage != null)
+                {
+                    <img src="data:image/png;base64,@Convert.ToBase64String(Model.QrCodeImage)" width="140" alt="QR" />
+                }
+            </div>
+            <p class="small text-muted fw-medium mb-0">Lütfen giriş esnasında QR kodu okutunuz.</p>
+        </div>
+
+        @* BUTONLAR *@
+        <div class="mt-4 d-flex gap-2 no-print">
+            <a href="/Home/Index" class="btn btn-outline-light rounded-pill flex-fill py-2 fw-bold">Kapat</a>
+            <button onclick="window.print()" class="btn btn-warning rounded-pill flex-fill py-2 fw-bold text-dark shadow">Bileti İndir</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #1a1a1a;
+    }
+    /* Arka planı koyu yapıyoruz ki bilet patlasın */
+
+    .ticket-header {
+        background: #0d6efd;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .ticket-img-wrapper {
+        height: 200px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .ticket-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .img-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+    }
+
+    .event-title-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    /* Beyazlığı kıran özel arka plan rengi */
+    .bg-light-custom {
+        background-color: #f1f4f9;
+    }
+
+    /* Yandaki bilet kesikleri */
+    .notch-left, .notch-right {
+        position: absolute;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        background: #1a1a1a;
+        border-radius: 50%;
+        margin-top: -15px;
+        z-index: 5;
+    }
+
+    .notch-left {
+        left: -15px;
+    }
+
+    .notch-right {
+        right: -15px;
+    }
+
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .rounded-bottom-5 {
+        border-radius: 0 0 30px 30px;
+    }
+
+    .fw-black {
+        font-weight: 900;
+    }
+
+    @@media print {
+        body {
+            background: white;
+        }
+
+        .no-print {
+            display: none;
+        }
+
+        .ticket-container {
+            box-shadow: none !important;
+        }
+    }
+</style>

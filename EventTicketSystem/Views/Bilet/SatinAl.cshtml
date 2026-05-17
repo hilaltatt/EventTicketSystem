@@ -1,34 +1,116 @@
-﻿@model EventTicketSystem.Models.Ticket
-@using System
+﻿@model EventTicketSystem.Models.Event
 
-<div class="container mt-5">
-    <div class="ticket-card mx-auto shadow-lg" style="max-width: 450px; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #eee;">
-        <div class="bg-primary p-4 text-center text-white">
-            <h2 class="mb-0">ETKİNLİK BİLETİ</h2>
-            <small class="text-white-50">EventTicketSystem ile oluşturuldu</small>
-        </div>
+@{
+    ViewData["Title"] = "Güvenli Ödeme";
+}
 
-        <div class="p-4 text-center">
-            <h4 class="fw-bold text-uppercase">@Model.Event.Title</h4>
-            <div class="d-flex justify-content-between px-4 my-3 text-muted">
-                <span><strong>Tarih:</strong> @Model.Event.Date.ToString("dd/MM/yyyy")</span>
-                <span><strong>Saat:</strong> @Model.Event.Date.ToString("HH:mm")</span>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+
+                @* Üst Bant: Etkinlik Özeti *@
+                <div class="bg-primary p-4 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">@Model.Title</h5>
+                            <p class="mb-0 small opacity-75"><i class="bi bi-geo-alt me-1"></i> @Model.Location</p>
+                        </div>
+                        <div class="text-end">
+                            <h3 class="mb-0 fw-bold">@Model.Price.ToString("C2")</h3>
+                            <small class="opacity-75">Toplam Tutar</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <h4 class="text-dark fw-bold mb-4">Kart Bilgileri</h4>
+
+                    <form asp-action="OdemeYap" method="post">
+                        <input type="hidden" name="etkinlikId" value="@Model.Id" />
+
+                        @* Kart Üzerindeki İsim *@
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Kart Üzerindeki İsim</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-person text-primary"></i></span>
+                                <input type="text" name="CardHolderName" class="form-control bg-light border-0" placeholder="Ad Soyad" required>
+                            </div>
+                        </div>
+
+                        @* Kart Numarası *@
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Kart Numarası</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-credit-card-2-front text-primary"></i></span>
+                                <input type="text" class="form-control bg-light border-0" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            @* Son Kullanma *@
+                            <div class="col-6 mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase">Son Kullanma</label>
+                                <input type="text" class="form-control bg-light border-0" placeholder="AA / YY" maxlength="5" required>
+                            </div>
+                            @* CVV *@
+                            <div class="col-6 mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase">CVV</label>
+                                <input type="password" class="form-control bg-light border-0" placeholder="***" maxlength="3" required>
+                            </div>
+                        </div>
+
+                        @* Güvenlik Notu *@
+                        <div class="alert alert-info border-0 rounded-4 d-flex align-items-center" role="alert">
+                            <i class="bi bi-shield-check fs-4 me-3"></i>
+                            <div class="small">
+                                Ödemeniz 256-bit SSL sertifikası ile uçtan uca şifrelenmektedir.
+                            </div>
+                        </div>
+
+                        @* Satın Al Butonu *@
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow-sm mt-3">
+                            <i class="bi bi-lock-fill me-2"></i> @Model.Price.ToString("C2") Öde ve Bileti Al
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light border-0 py-3 text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" height="20" class="me-3 opacity-50" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" height="20" class="opacity-50" alt="Mastercard">
+                </div>
             </div>
-            <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> @Model.Event.Location</p>
 
-            <div class="qr-wrapper my-4 p-3 d-inline-block" style="background: #f8f9fa; border-radius: 15px; border: 1px dashed #ccc;">
-                <img src="data:image/png;base64,@Convert.ToBase64String(Model.QrCodeImage)" width="200" alt="QR Kod" />
+            <div class="text-center mt-4">
+                <a href="/Events" class="text-decoration-none text-muted small">
+                    <i class="bi bi-arrow-left me-1"></i> Vazgeç ve Geri Dön
+                </a>
             </div>
-
-            <div class="ticket-footer pt-3 border-top">
-                <p class="mb-1"><strong>Bilet No:</strong> #@Model.Id</p>
-                <p class="small text-muted">Lütfen giriş esnasında QR kodu görevliye okutunuz.</p>
-            </div>
-        </div>
-
-        <div class="card-footer bg-dark p-0 d-flex">
-            <a href="/Events" class="btn btn-dark w-50 py-3 rounded-0 border-end border-secondary">Etkinlikler</a>
-            <button onclick="window.print()" class="btn btn-dark w-50 py-3 rounded-0">PDF İndir / Yazdır</button>
         </div>
     </div>
 </div>
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+        border: 1px solid #0d6efd !important;
+    }
+
+    .input-group-text {
+        border-radius: 10px 0 0 10px !important;
+    }
+
+    .form-control {
+        border-radius: 0 10px 10px 0 !important;
+        padding: 12px;
+    }
+
+    input[placeholder="AA / YY"], input[placeholder="***"] {
+        border-radius: 10px !important;
+    }
+</style>

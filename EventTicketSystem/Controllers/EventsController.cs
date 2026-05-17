@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EventTicketSystem.Data;
 using EventTicketSystem.Models;
-using Microsoft.AspNetCore.Authorization; // Yetkilendirme kütüphanesi eklendi
+using Microsoft.AspNetCore.Authorization;
 
 namespace EventTicketSystem.Controllers
 {
@@ -20,13 +20,42 @@ namespace EventTicketSystem.Controllers
             _context = context;
         }
 
-        // GET: Events - Burası herkes için açık kalmalı (Etkinlikleri görmeleri lazım)
-        public async Task<IActionResult> Index()
+        // GET: Events - Filtreleme özellikleri eklendi
+        public async Task<IActionResult> Index(string searchString, string location, string category)
         {
-            return View(await _context.Events.ToListAsync());
+            // --- 🚀 DİNAMİK ŞEHİR LİSTESİ ---
+            // Veritabanındaki tüm farklı konumları çekip View'a gönderiyoruz
+            ViewBag.LocationList = await _context.Events
+                .Select(e => e.Location)
+                .Distinct()
+                .ToListAsync();
+
+            // Sorguyu başlatıyoruz
+            var events = from e in _context.Events
+                         select e;
+
+            // 1. Kelime Arama (Başlıkta arar)
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                events = events.Where(s => s.Title.Contains(searchString));
+            }
+
+            // 2. Şehir Filtresi
+            if (!string.IsNullOrEmpty(location))
+            {
+                events = events.Where(x => x.Location == location);
+            }
+
+            // 3. Kategori Filtresi
+            if (!string.IsNullOrEmpty(category))
+            {
+                events = events.Where(x => x.Category == category);
+            }
+
+            return View(await events.ToListAsync());
         }
 
-        // GET: Events/Details/5 - Burası da herkes için açık olabilir
+        // GET: Events/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,20 +73,18 @@ namespace EventTicketSystem.Controllers
             return View(@event);
         }
 
-        // --- GÜVENLİ BÖLGE BAŞLANGICI ---
+        // --- GÜVENLİ BÖLGE (Admin/User Yetkili Alanlar) ---
 
-        // GET: Events/Create
-        [Authorize] // Sadece giriş yapanlar erişebilir
+        [Authorize]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Events/Create
         [HttpPost]
-        [Authorize] // Sadece giriş yapanlar veri gönderebilir
+        [Authorize]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,Description,Date,Location,Capacity,Price")] Event @event)
+        public async Task<IActionResult> Create([Bind("Id,Title,Description,Date,Location,Category,Capacity,Price")] Event @event)
         {
             if (ModelState.IsValid)
             {
@@ -68,8 +95,7 @@ namespace EventTicketSystem.Controllers
             return View(@event);
         }
 
-        // GET: Events/Edit/5
-        [Authorize] // Sadece giriş yapanlar düzenleme sayfasını açabilir
+        [Authorize]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -85,11 +111,10 @@ namespace EventTicketSystem.Controllers
             return View(@event);
         }
 
-        // POST: Events/Edit/5
         [HttpPost]
         [Authorize]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Description,Date,Location,Capacity,Price")] Event @event)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Description,Date,Location,Category,Capacity,Price")] Event @event)
         {
             if (id != @event.Id)
             {
@@ -119,8 +144,7 @@ namespace EventTicketSystem.Controllers
             return View(@event);
         }
 
-        // GET: Events/Delete/5
-        [Authorize] // Sadece giriş yapanlar silme onay sayfasını görebilir
+        [Authorize]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -138,9 +162,8 @@ namespace EventTicketSystem.Controllers
             return View(@event);
         }
 
-        // POST: Events/Delete/5
         [HttpPost, ActionName("Delete")]
-        [Authorize] // Sadece giriş yapanlar silme işlemini tetikleyebilir
+        [Authorize]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
